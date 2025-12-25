@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Quiz Canino - Especialista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .quiz-card { transition: all 0.2s ease; }
+        .quiz-card:hover { border-color: #f97316; background-color: #fffaf5; }
+        .option-btn { transition: all 0.1s ease; }
+        .option-btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <script>
+        // =============================================================
+        // ÁREA DE CONFIGURAÇÃO - COLE SEUS LINKS DE AFILIADO AQUI
+        // =============================================================
+        const AFFILIATE_DATA = {
+            general_store: "https://www.amazon.com.br/b?node=19643448011",
+            featured: {
+                name: "Manual do Cão Educado",
+                desc: "Aprenda a educar o seu cão em casa em apenas 15 dias.",
+                link: "https://seu-link-aqui.com"
+            }
+        };
+
+        const QUIZZES = [
+            {
+                id: 1, title: "Raças do Mundo", icon: "🐕", desc: "Origens e segredos das raças.", 
+                ctaText: "Rações por Raça", ctaLink: "https://seu-link.com/racas",
+                questions: [
+                    { q: "Qual raça é o 'Rei dos Terriers'?", options: ["Airedale Terrier", "Jack Russell", "Bull Terrier", "Yorkshire"], correct: 0, rationale: "O Airedale é o maior de todos os terriers." },
+                    { q: "De onde é o Chow Chow?", options: ["Japão", "China", "Coreia", "Índia"], correct: 1, rationale: "É uma raça milenar do norte da China." },
+                    { q: "Menor cão do mundo?", options: ["Poodle Toy", "Maltês", "Chihuahua", "Pomerânia"], correct: 2, rationale: "O Chihuahua é oficialmente a menor raça." },
+                    { q: "Cão que caçava leões?", options: ["Dálmata", "Ridgeback", "Basenji", "Mastiff"], correct: 1, rationale: "O Rhodesian Ridgeback era usado na África." },
+                    { q: "O Akita Inu é de onde?", options: ["China", "Coreia", "Japão", "Tailândia"], correct: 2, rationale: "É um tesouro nacional no Japão." },
+                    { q: "Cão de Santo Humberto?", options: ["Bloodhound", "Beagle", "Pointer", "Setter"], correct: 0, rationale: "É o nome original do Bloodhound." },
+                    { q: "Shar-Pei tem a língua de que cor?", options: ["Rosa", "Azul/Preta", "Manchada", "Branca"], correct: 1, rationale: "A língua escura é a sua marca." },
+                    { q: "Qual o cão do Scooby-Doo?", options: ["Mastiff", "Dogue Alemão", "Labrador", "Doberman"], correct: 1, rationale: "Ele é um Dogue Alemão medroso." },
+                    { q: "Origem do Poodle?", options: ["França", "Alemanha", "Itália", "Espanha"], correct: 1, rationale: "A origem é alemã (Pudel)." },
+                    { q: "Cão de caça de manchas?", options: ["Dálmata", "Beagle", "Pointer", "Harrier"], correct: 0, rationale: "O Dálmata é único pelas suas manchas." }
+                ]
+            },
+            {
+                id: 2, title: "Saúde e Cuidados", icon: "🩺", desc: "Dicas essenciais para uma vida longa.", 
+                ctaText: "Vitaminas Recomendadas", ctaLink: "https://seu-link.com/saude",
+                questions: [
+                    { q: "Uva faz mal ao cão?", options: ["Não", "Sim, causa falha renal", "Apenas se tiver semente", "Só uva passa"], correct: 1, rationale: "Uvas são altamente tóxicas para os rins." },
+                    { q: "Frequência de vacinação?", options: ["Mensal", "Anual", "A cada 5 anos", "Só quando filhote"], correct: 1, rationale: "O reforço deve ser anual." },
+                    { q: "Cão transpira por onde?", options: ["Pele", "Língua e Patas", "Orelhas", "Não transpira"], correct: 1, rationale: "Eles resfriam pela respiração e patas." },
+                    { q: "Chocolate é perigoso?", options: ["Sim, tem teobromina", "Não", "Só se for amargo", "Só se comer muito"], correct: 0, rationale: "A teobromina é um veneno para o coração." },
+                    { q: "Gestação de uma cadela?", options: ["9 meses", "6 meses", "2 meses", "4 meses"], correct: 2, rationale: "Dura em média 63 dias." },
+                    { q: "Sinal de dor de ouvido?", options: ["Lamber pata", "Balançar cabeça", "Cavar", "Uivar"], correct: 1, rationale: "Sacudir a cabeça indica otite." },
+                    { q: "Tártaro pode causar o quê?", options: ["Cegueira", "Problema cardíaco", "Queda de pelo", "Nada"], correct: 1, rationale: "Bactérias da boca podem ir para o coração." },
+                    { q: "Pode dar cebola ao cão?", options: ["Sim", "Não, causa anemia", "Só cozida", "Só um pouco"], correct: 1, rationale: "A cebola destrói glóbulos vermelhos." },
+                    { q: "Cão pode tomar leite?", options: ["Sempre", "Muitos são intolerantes", "Só com açúcar", "Só se for morno"], correct: 1, rationale: "A lactose causa diarreia." },
+                    { q: "Abacate é seguro?", options: ["Sim", "Não, tem persina", "Só a polpa", "Só se for doce"], correct: 1, rationale: "A persina ataca o coração e estômago." }
+                ]
+            },
+            {
+                id: 3, title: "Comportamento", icon: "🧠", desc: "Entenda o que o seu cão diz.", 
+                ctaText: "Guia de Adestramento", ctaLink: "https://seu-link.com/treino",
+                questions: [
+                    { q: "Rabo abanando é alegria?", options: ["Sempre", "Pode ser ansiedade", "Sinal de ataque", "Fome"], correct: 1, rationale: "É um sinal de excitação, que pode ser positiva ou negativa." },
+                    { q: "Bocejar significa...?", options: ["Sono", "Estresse", "Fome", "Tédio"], correct: 1, rationale: "Cães bocejam para se auto-acalmarem." },
+                    { q: "Lamber o focinho indica...?", options: ["Sede", "Ansiedade", "Gosto ruim", "Fome"], correct: 1, rationale: "É um sinal de apaziguamento para evitar conflito." },
+                    { q: "Mostrar a barriga?", options: ["Submissão/Confiança", "Desafio", "Calor", "Preguiça"], correct: 0, rationale: "É uma demonstração total de confiança." },
+                    { q: "Cavar antes de deitar?", options: ["Procurar comida", "Instinto de ninho", "Brincar", "Esconder algo"], correct: 1, rationale: "Herança genética para criar conforto." },
+                    { q: "Cães sonham?", options: ["Não", "Sim", "Só filhotes", "Só se dormirem muito"], correct: 1, rationale: "Eles têm ciclos REM e processam o dia." },
+                    { q: "Rosnar é sempre agressivo?", options: ["Sim", "Não, pode ser aviso ou brincadeira", "É fome", "É falta de passeio"], correct: 1, rationale: "Pode ser um aviso de limite ou brincadeira." },
+                    { q: "Inclinar a cabeça?", options: ["Dúvida", "Ajustar som e visão", "Dor", "Charme"], correct: 1, rationale: "Tentam localizar a origem do som e ler o rosto." },
+                    { q: "Olhar de culpa?", options: ["Arrependimento", "Medo da reação", "Sarcasmo", "Fome"], correct: 1, rationale: "Reagem à nossa voz, não à moral da culpa." },
+                    { q: "Rabo entre as pernas?", options: ["Alegria", "Medo/Insegurança", "Frio", "Submissão"], correct: 1, rationale: "O cão tenta fazer-se pequeno e proteger-se." }
+                ]
+            },
+            {
+                id: 4, title: "História e Evolução", icon: "📜", desc: "A jornada milenar da amizade.", 
+                ctaText: "Livros Sobre Cães", ctaLink: "https://seu-link.com/livros",
+                questions: [
+                    { q: "Há quanto tempo foram domesticados?", options: ["2 mil anos", "5 mil anos", "15 mil anos", "100 mil anos"], correct: 2, rationale: "A domesticação começou há pelo menos 15.000 anos." },
+                    { q: "Função original do Poodle?", options: ["Companhia", "Caça na água", "Guarda", "Circo"], correct: 1, rationale: "Eram caçadores especializados em buscar patos." },
+                    { q: "Cão herói do Alasca?", options: ["Hachiko", "Balto", "Lassie", "Marley"], correct: 1, rationale: "Balto levou o soro vital para Nome." },
+                    { q: "Cadela Laika foi para onde?", options: ["Fundo do mar", "Espaço", "Guerra", "Polo Sul"], correct: 1, rationale: "Primeiro ser vivo a orbitar a Terra em 1957." },
+                    { q: "Quem mumificava cães?", options: ["Vikings", "Gregos", "Egípcios", "Astecas"], correct: 2, rationale: "Tinham um respeito divino pelos cães." },
+                    { q: "Origem do Pastor Alemão?", options: ["Áustria", "Alemanha", "Suíça", "França"], correct: 1, rationale: "Surgiu na Alemanha no século XIX." },
+                    { q: "Ancestral dos cães?", options: ["Raposa", "Lobo", "Urso", "Hiena"], correct: 1, rationale: "Cães e lobos partilham um ancestral comum." },
+                    { q: "Hachiko esperou dono por?", options: ["1 ano", "9 anos", "5 anos", "1 mês"], correct: 1, rationale: "Esperou na estação por quase uma década." },
+                    { q: "Rainha dos Corgis?", options: ["Vitória", "Elizabeth II", "Maria", "Ana"], correct: 1, rationale: "A Rainha teve mais de 30 Corgis." },
+                    { q: "Dogue Alemão caçava o quê?", options: ["Ratos", "Javalis", "Patos", "Leões"], correct: 1, rationale: "Eram cães de caça pesada." }
+                ]
+            },
+            {
+                id: 5, title: "Treinamento", icon: "⭐", desc: "Truques e obediência básica.", 
+                ctaText: "Curso Completo", ctaLink: "https://seu-link.com/curso",
+                questions: [
+                    { q: "O que é reforço positivo?", options: ["Castigo", "Recompensa no acerto", "Gritar", "Ignorar"], correct: 1, rationale: "Premiar bons comportamentos acelera a aprendizagem." },
+                    { q: "Melhor idade para treinar?", options: ["1 ano", "2 meses", "5 anos", "Nunca"], correct: 1, rationale: "Quanto mais cedo começar a socialização, melhor." },
+                    { q: "Para que serve o clicker?", options: ["Chamar", "Marcar o acerto", "Assustar", "Fotografar"], correct: 1, rationale: "O som indica ao cão exatamente o que ele fez bem." },
+                    { q: "Comando de segurança?", options: ["Rolar", "Fica/Aqui", "Pata", "Morte"], correct: 1, rationale: "Pode salvar o cão de um atropelamento." },
+                    { q: "Dar bronca depois do erro?", options: ["Funciona", "Não, ele não associa", "Só se for grave", "Sempre"], correct: 1, rationale: "A bronca deve ser imediata ou ele não entende." },
+                    { q: "Socialização é?", options: ["Festa", "Expor a novos estímulos", "Banho", "Comprar guia"], correct: 1, rationale: "Habituar o filhote a sons, pessoas e cães." },
+                    { q: "Cão salta nas pessoas?", options: ["Carinho", "Ignorar até ele parar", "Empurrar", "Gritar"], correct: 1, rationale: "Atenção (mesmo negativa) reforça o pulo." },
+                    { q: "Guia esticada causa?", options: ["Calma", "Ansiedade", "Segurança", "Velocidade"], correct: 1, rationale: "A tensão transmite nervosismo ao animal." },
+                    { q: "Duração do treino?", options: ["1 hora", "15 minutos", "Toda a tarde", "2 minutos"], correct: 1, rationale: "Sessões curtas evitam o cansaço mental." },
+                    { q: "Premiar quando?", options: ["Latindo", "Calmo", "Saltando", "Correndo"], correct: 1, rationale: "Recompense o estado emocional desejado." }
+                ]
+            },
+            {
+                id: 6, title: "Curiosidades", icon: "✨", desc: "Fatos incríveis sobre caninos.", 
+                ctaText: "Brinquedos Inteligentes", ctaLink: "https://seu-link.com/loja",
+                questions: [
+                    { q: "Onde o cão sua?", options: ["Pele", "Patas", "Orelhas", "Língua"], correct: 1, rationale: "O único sítio com glândulas sudoríparas." },
+                    { q: "A digital do cão?", options: ["Pata", "Focinho", "Orelha", "Língua"], correct: 1, rationale: "O padrão do nariz é único para cada animal." },
+                    { q: "Olfato vs Humano?", options: ["Igual", "10x", "100.000x", "2x"], correct: 2, rationale: "É o sentido mais poderoso do cão." },
+                    { q: "Cão mais veloz?", options: ["Labrador", "Greyhound", "Collie", "Doberman"], correct: 1, rationale: "Pode chegar aos 72km/h." },
+                    { q: "Por que chuta a grama?", options: ["Limpar", "Marcar território", "Enterrar", "Brincar"], correct: 1, rationale: "Têm glândulas odoríferas nas patas." },
+                    { q: "Ouve ultrassom?", options: ["Não", "Sim", "Só se for alto", "Só velhos"], correct: 1, rationale: "Ouvem frequências acima do ouvido humano." },
+                    { q: "Terceira pálpebra?", options: ["Não tem", "Sim", "Só alguns", "Só doentes"], correct: 1, rationale: "Serve para lubrificar e proteger o olho." },
+                    { q: "Raça que não late?", options: ["Husky", "Basenji", "Akita", "Chow Chow"], correct: 1, rationale: "Emite um som parecido com um canto." },
+                    { q: "Focinho húmido?", options: ["Doença", "Captar odores", "Beber água", "Sede"], correct: 1, rationale: "Ajuda a processar moléculas de cheiro." },
+                    { q: "Cão tem clavícula?", options: ["Sim", "Não", "Só fêmeas", "Só grandes"], correct: 1, rationale: "A ausência permite maior flexibilidade." }
+                ]
+            },
+            {
+                id: 7, title: "Anatomia", icon: "🦴", desc: "Como os cães funcionam por dentro.", 
+                ctaText: "Produtos Ortopédicos", ctaLink: "https://seu-link.com/conforto",
+                questions: [
+                    { q: "Dentes de um adulto?", options: ["20", "32", "42", "50"], correct: 2, rationale: "Cães adultos possuem 42 dentes." },
+                    { q: "Temperatura normal?", options: ["37°C", "38.5°C", "40°C", "36°C"], correct: 1, rationale: "É naturalmente mais alta que a humana." },
+                    { q: "Grupos sanguíneos?", options: ["4", "Mais de 12", "1", "8"], correct: 1, rationale: "O sistema canino é extremamente complexo." },
+                    { q: "Músculos na orelha?", options: ["2", "18", "50", "Nenhum"], correct: 1, rationale: "Permite mover as orelhas como radares." },
+                    { q: "Visão noturna?", options: ["Pior", "Melhor", "Igual", "Cego"], correct: 1, rationale: "O Tapetum Lucidum reflete a luz." },
+                    { q: "Cores que enxergam?", options: ["Preto/Branco", "Azul/Amarelo", "Tudo", "Térmica"], correct: 1, rationale: "Não veem vermelho ou verde bem." },
+                    { q: "Órgão que filtra toxinas?", options: ["Coração", "Fígado", "Pulmão", "Cérebro"], correct: 1, rationale: "O fígado processa a maioria das toxinas." },
+                    { q: "Pulsação cardíaca?", options: ["Igual humana", "Mais rápida", "Mais lenta", "Baixa"], correct: 1, rationale: "Bate muito mais rápido que o nosso." },
+                    { q: "Cão tem apêndice?", options: ["Sim", "Não", "Só velhos", "Sim, igual"], correct: 1, rationale: "Eles têm um ceco, mas não um apêndice." },
+                    { q: "Dentes de leite?", options: ["10", "28", "40", "Nenhum"], correct: 1, rationale: "Filhotes ganham 28 dentes de leite." }
+                ]
+            },
+            {
+                id: 8, title: "Cães Famosos", icon: "🎬", desc: "As estrelas caninas da TV e Cinema.", 
+                ctaText: "Produtos Temáticos", ctaLink: "https://seu-link.com/famosos",
+                questions: [
+                    { q: "Raça da Lassie?", options: ["Border Collie", "Rough Collie", "Shetland", "Husky"], correct: 1, rationale: "Ela é o ícone da raça Collie." },
+                    { q: "Raça do Snoopy?", options: ["Basset", "Beagle", "Dachshund", "Vira-lata"], correct: 1, rationale: "O Snoopy é um Beagle sonhador." },
+                    { q: "Raça do Marley?", options: ["Golden", "Labrador", "Dálmata", "Poodle"], correct: 1, rationale: "Um Labrador amarelo muito bagunceiro." },
+                    { q: "Cão de 'O Máscara'?", options: ["Jack Russell", "Pinscher", "Beagle", "Fox"], correct: 0, rationale: "Milo é um inteligente Jack Russell." },
+                    { q: "Cão Beethoven?", options: ["Bernese", "São Bernardo", "Mastiff", "Husky"], correct: 1, rationale: "O gigante favorito do cinema." },
+                    { q: "Bolt é qual raça?", options: ["Pastor Branco", "Husky", "Poodle", "Maltês"], correct: 0, rationale: "Baseado num Pastor Suíço." },
+                    { q: "Nome do cão do Mickey?", options: ["Pateta", "Pluto", "Bidú", "Max"], correct: 1, rationale: "Pluto é o fiel companheiro que não fala." },
+                    { q: "Cães de 101 Dálmatas?", options: ["Pongo/Perdy", "Rex/Lola", "Toby/Bia", "Max/Mel"], correct: 0, rationale: "O casal principal do filme." },
+                    { q: "Cães de Resgate Abaixo de Zero?", options: ["Labrador", "Husky Siberiano", "Pastor", "Beagle"], correct: 1, rationale: "Huskies e Malamutes na neve." },
+                    { q: "Cão do Charlie Brown?", options: ["Rex", "Snoopy", "Pluto", "Milo"], correct: 1, rationale: "Snoopy é o astro dos Peanuts." }
+                ]
+            },
+            {
+                id: 9, title: "Nutrição", icon: "🍖", desc: "Alimentação para uma vida longa.", 
+                ctaText: "Copa de Ração Premium", ctaLink: "https://seu-link.com/comer",
+                questions: [
+                    { q: "Alho faz mal?", options: ["Sim", "Não", "Só cru", "Só cozido"], correct: 0, rationale: "Destrói os glóbulos vermelhos." },
+                    { q: "O que é Ração Super Premium?", options: ["Mais cara", "Alta digestibilidade", "Tem corante", "Marketing"], correct: 1, rationale: "Aproveitamento total dos nutrientes." },
+                    { q: "Pode dar leite?", options: ["Sim", "Não, lactose faz mal", "Sempre", "Com mel"], correct: 1, rationale: "Causa diarreia em muitos adultos." },
+                    { q: "Cebola é segura?", options: ["Sim", "Não, causa anemia", "Só um pouco", "Cozida sim"], correct: 1, rationale: "Altamente tóxica para cães." },
+                    { q: "Ossos de frango cozidos?", options: ["Bons", "Perigosos", "Cálcio", "Macios"], correct: 1, rationale: "Podem estilhaçar e perfurar o estômago." },
+                    { q: "Abacate tem?", options: ["Vitaminas", "Persina (veneno)", "Gordura boa", "Água"], correct: 1, rationale: "A persina ataca o coração do cão." },
+                    { q: "Milho faz mal?", options: ["Sempre", "Não", "Sim", "Causa alergia"], correct: 1, rationale: "O milho é seguro, temperos humanos não." },
+                    { q: "Peixe cru?", options: ["Ótimo", "Anula Vitamina B1", "Melhor carne", "Sempre"], correct: 1, rationale: "Causa deficiência vitamínica." },
+                    { q: "Base da dieta?", options: ["Arroz", "Proteína Animal", "Fruta", "Legumes"], correct: 1, rationale: "Cães precisam de aminoácidos da carne." },
+                    { q: "Açúcar causa?", options: ["Cáries", "Diabetes/Obesidade", "Nada", "Energia"], correct: 1, rationale: "Pâncreas do cão não lida bem com açúcar." }
+                ]
+            },
+            {
+                id: 10, title: "Trabalho", icon: "🎖️", desc: "Heróis reais de quatro patas.", 
+                ctaText: "Acessórios de Treino", ctaLink: "https://seu-link.com/herois",
+                questions: [
+                    { q: "Cão-Guia auxilia?", options: ["Caça", "Cegos", "Guerra", "Polícia"], correct: 1, rationale: "Indispensável para pessoas com deficiência visual." },
+                    { q: "Cão de busca procura?", options: ["Comida", "Pessoas", "Brinquedos", "Ouro"], correct: 1, rationale: "Essencial em sismos e desastres." },
+                    { q: "Raça clássica da Polícia?", options: ["Pastor Alemão", "Poodle", "Chihuahua", "Maltês"], correct: 0, rationale: "Famoso pelo faro e obediência." },
+                    { q: "Cão diabético?", options: ["Dá injeção", "Sente o açúcar pelo cheiro", "Não come", "Corre"], correct: 1, rationale: "Avisa sobre crises de glicemia." },
+                    { q: "Cão de terapia?", options: ["Puxa peso", "Dá conforto em hospitais", "Cão guarda", "Atleta"], correct: 1, rationale: "Ajuda na recuperação emocional." },
+                    { q: "Detectam câncer?", options: ["Não", "Sim, pelo faro", "Só no espaço", "Magia"], correct: 1, rationale: "Detectam compostos voláteis." },
+                    { q: "Resgate na neve?", options: ["Dálmata", "São Bernardo", "Pinscher", "Yorkie"], correct: 1, rationale: "Heróis históricos dos Alpes." },
+                    { q: "Cão pastor faz?", options: ["Dorme", "Cuida do rebanho", "Caça", "Brinca"], correct: 1, rationale: "Controlam ovelhas com precisão." },
+                    { q: "Treino de serviço é?", options: ["Rápido", "Longo e rigoroso", "Fácil", "Inexistente"], correct: 1, rationale: "Leva meses de preparação intensa." },
+                    { q: "Cão de aeroporto?", options: ["Passaportes", "Acha drogas/comida", "Dorme", "Latir"], correct: 1, rationale: "Garante a biossegurança." }
+                ]
+            }
+        ];
+
+        let state = { view: 'home', quiz: null, index: 0, score: 0, selected: null, feedback: false };
+
+        function render() {
+            const app = document.getElementById('app');
+            if (state.view === 'home') {
+                app.innerHTML = `
+                    <div class="text-center mb-10 mt-6">
+                        <h1 class="text-4xl font-black text-slate-800 leading-tight">PORTAL DOG QUIZ</h1>
+                        <p class="text-slate-500 font-bold mt-2">Você é um verdadeiro especialista em cães?</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-[32px] p-8 text-white shadow-xl shadow-orange-100 mb-10 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <span class="bg-white/20 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-white/30">Oportunidade</span>
+                            <h2 class="text-2xl font-bold mt-4 mb-2">${AFFILIATE_DATA.featured.name}</h2>
+                            <p class="text-orange-50 text-sm opacity-90 mb-6 leading-relaxed">${AFFILIATE_DATA.featured.desc}</p>
+                            <a href="${AFFILIATE_DATA.featured.link}" target="_blank" class="bg-white text-orange-600 px-8 py-4 rounded-2xl font-black inline-block shadow-lg transition-transform hover:scale-105">EU QUERO 🛒</a>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-black text-slate-800 mb-4 px-2 uppercase tracking-tighter">Escolha um Desafio:</h3>
+                    <div class="grid gap-3">
+                        ${QUIZZES.map(q => `
+                            <div onclick="start(${q.id})" class="quiz-card bg-white p-5 rounded-[24px] shadow-sm cursor-pointer flex items-center gap-4 border-2 border-transparent">
+                                <div class="bg-slate-50 w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0">${q.icon}</div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-slate-800 text-lg leading-tight">${q.title}</h4>
+                                    <p class="text-xs text-slate-400 font-bold mt-0.5 uppercase tracking-tighter">${q.desc}</p>
+                                </div>
+                                <div class="text-orange-500 font-black">→</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="text-center mt-12 py-8 border-t border-slate-200">
+                        <a href="${AFFILIATE_DATA.general_store}" target="_blank" class="text-slate-400 font-black text-xs uppercase tracking-widest hover:text-orange-500">Visite Nossa Loja Parceira 🐾</a>
+                    </div>
+                `;
+            } else if (state.view === 'quiz') {
+                const q = state.quiz.questions[state.index];
+                app.innerHTML = `
+                    <div class="bg-white rounded-[32px] shadow-2xl overflow-hidden border border-slate-100">
+                        <div class="bg-slate-900 p-6 text-white flex justify-between items-center">
+                            <button onclick="home()" class="font-black text-[10px] bg-white/10 px-3 py-1.5 rounded-lg hover:bg-white/20 uppercase">✕ Sair</button>
+                            <span class="text-[10px] font-black opacity-50 uppercase tracking-widest">${state.quiz.title}</span>
+                            <span class="text-[10px] font-black bg-orange-500 px-3 py-1.5 rounded-lg">${state.index + 1}/10</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="h-2 w-full bg-slate-50 rounded-full mb-10 overflow-hidden">
+                                <div class="h-full bg-orange-500 progress-bar rounded-full" style="width: ${(state.index+1)*10}%"></div>
+                            </div>
+                            <h2 class="text-2xl font-black text-slate-800 mb-8 leading-tight">${q.q}</h2>
+                            <div class="space-y-3">
+                                ${q.options.map((opt, i) => {
+                                    let style = "bg-slate-50 border-slate-100 text-slate-600 hover:border-orange-200";
+                                    let icon = "";
+                                    if (state.feedback) {
+                                        if (i === q.correct) { style = "bg-green-50 border-green-500 text-green-700 shadow-sm"; icon = "✅"; }
+                                        else if (i === state.selected) { style = "bg-red-50 border-red-500 text-red-700"; icon = "❌"; }
+                                        else { style = "bg-white border-slate-50 text-slate-300 opacity-40"; }
+                                    }
+                                    return `<button onclick="handle(${i})" ${state.feedback ? 'disabled' : ''} class="option-btn w-full p-5 rounded-[20px] border-2 font-bold text-left flex justify-between items-center ${style}">
+                                        <span class="flex-1 pr-4">${opt}</span> <span class="shrink-0 font-bold">${icon}</span>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                            ${state.feedback ? `
+                                <div class="mt-8 p-6 bg-blue-50 border-l-4 border-blue-400 rounded-r-2xl">
+                                    <p class="text-blue-800 text-sm italic font-bold leading-relaxed">✨ ${q.rationale}</p>
+                                </div>
+                                <button onclick="next()" class="w-full bg-slate-900 text-white py-6 rounded-[24px] font-black mt-8 text-lg shadow-xl shadow-slate-200 active:scale-95 transition-transform uppercase tracking-tighter">Próxima Questão →</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'result') {
+                app.innerHTML = `
+                    <div class="text-center p-10 bg-white rounded-[40px] shadow-2xl border border-slate-50">
+                        <div class="bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">🏆</div>
+                        <h2 class="text-3xl font-black text-slate-800 mb-2 uppercase tracking-tight">Quiz Concluído!</h2>
+                        <p class="text-slate-400 font-bold text-xs uppercase tracking-[0.2em] mb-8">${state.quiz.title}</p>
+                        
+                        <div class="bg-orange-50 px-10 py-8 rounded-[32px] inline-block mb-10 border-4 border-orange-100">
+                            <p class="text-7xl font-black text-orange-500 leading-none">${state.score}</p>
+                            <p class="text-xs font-black text-orange-300 mt-3 uppercase tracking-widest">Acertos em 10</p>
+                        </div>
+
+                        <div class="bg-slate-900 rounded-[32px] p-8 text-left mb-10 border-b-[12px] border-orange-500 shadow-2xl">
+                            <p class="text-orange-400 font-black text-[10px] uppercase tracking-widest mb-4">🏆 Sugestão Premium</p>
+                            <h4 class="text-white text-xl font-bold mb-6 leading-tight">Gostou deste tema? Melhore a vida do seu cão agora:</h4>
+                            <a href="${state.quiz.ctaLink}" target="_blank" class="w-full bg-orange-500 text-white py-5 rounded-[20px] font-black block text-center shadow-lg transition-transform hover:scale-105 active:scale-95 text-lg uppercase tracking-tighter">${state.quiz.ctaText} 🔗</a>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="home()" class="flex-1 bg-slate-100 py-5 rounded-[20px] font-black text-slate-400 text-sm uppercase tracking-tighter">Menu</button>
+                            <button onclick="start(${state.quiz.id})" class="flex-2 bg-orange-500 py-5 rounded-[20px] font-black text-white text-sm px-8 uppercase tracking-tighter shadow-lg shadow-orange-100">Refazer</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function start(id) { state = { view: 'quiz', quiz: QUIZZES.find(q => q.id === id), index: 0, score: 0, selected: null, feedback: false }; render(); window.scrollTo(0,0); }
+        function handle(idx) { if (state.feedback) return; state.selected = idx; state.feedback = true; if (idx === state.quiz.questions[state.index].correct) state.score++; render(); }
+        function next() { if (state.index < 9) { state.index++; state.selected = null; state.feedback = false; } else { state.view = 'result'; } render(); window.scrollTo(0,0); }
+        function home() { state.view = 'home'; render(); window.scrollTo(0,0); }
+
+        render();
+    </script>
+</body>
+</html>
